@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "CalEngine.Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger/index.html",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:53983;http://localhost:53984"
+    }
+  }
+}

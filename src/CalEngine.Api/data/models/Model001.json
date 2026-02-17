@@ -1,0 +1,636 @@
+{
+  "model_id": "Model001",
+  "name": "Sales Compensation Calculator",
+  "version": "1.0.0",
+  "description": "Calculate sales representative compensation including base pay, commissions, bonuses, and accelerators based on sales performance.",
+  "input_sheets": [
+    {
+      "name": "I_SalesReps",
+      "title": "Sales Representatives",
+      "description": "Sales representative master data",
+      "columns": [
+        {
+          "name": "rep_id",
+          "data_type": "string",
+          "required": true,
+          "description": "Unique rep identifier",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "rep_name",
+          "data_type": "string",
+          "required": true,
+          "description": "Representative name",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "region",
+          "data_type": "string",
+          "required": true,
+          "description": "Sales region",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "territory",
+          "data_type": "string",
+          "required": false,
+          "description": "Sales territory",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "manager_id",
+          "data_type": "string",
+          "required": false,
+          "description": "Manager rep ID",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "hire_date",
+          "data_type": "date",
+          "required": false,
+          "description": "Hire date",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "base_salary",
+          "data_type": "decimal",
+          "required": true,
+          "description": "Annual base salary",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "commission_rate",
+          "data_type": "decimal",
+          "required": true,
+          "description": "Base commission rate (%)",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "quota",
+          "data_type": "decimal",
+          "required": true,
+          "description": "Annual sales quota",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "tier",
+          "data_type": "enum",
+          "required": false,
+          "description": "Rep tier",
+          "enum_values": [
+            "junior",
+            "senior",
+            "principal",
+            "director"
+          ],
+          "default": null
+        }
+      ],
+      "is_input": true,
+      "has_multiple_rows": true
+    },
+    {
+      "name": "I_SalesTransactions",
+      "title": "Sales Transactions",
+      "description": "Individual sales transactions for commission calculation",
+      "columns": [
+        {
+          "name": "transaction_id",
+          "data_type": "string",
+          "required": true,
+          "description": "Unique transaction ID",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "rep_id",
+          "data_type": "string",
+          "required": true,
+          "description": "Sales rep ID",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "transaction_date",
+          "data_type": "date",
+          "required": true,
+          "description": "Sale date",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "customer_id",
+          "data_type": "string",
+          "required": true,
+          "description": "Customer ID",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "product_sku",
+          "data_type": "string",
+          "required": true,
+          "description": "Product SKU",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "quantity",
+          "data_type": "integer",
+          "required": true,
+          "description": "Units sold",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "unit_price",
+          "data_type": "decimal",
+          "required": true,
+          "description": "Price per unit",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "total_amount",
+          "data_type": "decimal",
+          "required": true,
+          "description": "Total sale amount",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "discount_pct",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Discount percentage",
+          "enum_values": [],
+          "default": 0
+        },
+        {
+          "name": "deal_type",
+          "data_type": "enum",
+          "required": false,
+          "description": "Type of deal",
+          "enum_values": [
+            "new",
+            "renewal",
+            "upsell",
+            "cross-sell"
+          ],
+          "default": null
+        }
+      ],
+      "is_input": true,
+      "has_multiple_rows": true
+    },
+    {
+      "name": "I_CommissionRules",
+      "title": "Commission Rules",
+      "description": "Commission tier and accelerator rules",
+      "columns": [
+        {
+          "name": "rule_id",
+          "data_type": "string",
+          "required": true,
+          "description": "Rule identifier",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "tier_name",
+          "data_type": "string",
+          "required": true,
+          "description": "Tier name",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "min_attainment",
+          "data_type": "decimal",
+          "required": true,
+          "description": "Minimum quota attainment (%)",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "max_attainment",
+          "data_type": "decimal",
+          "required": true,
+          "description": "Maximum quota attainment (%)",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "commission_multiplier",
+          "data_type": "decimal",
+          "required": true,
+          "description": "Commission rate multiplier",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "bonus_amount",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Fixed bonus for this tier",
+          "enum_values": [],
+          "default": null
+        }
+      ],
+      "is_input": true,
+      "has_multiple_rows": true
+    },
+    {
+      "name": "I_SPIFFs",
+      "title": "SPIFFs and Bonuses",
+      "description": "Special incentive bonuses by product or period",
+      "columns": [
+        {
+          "name": "spiff_id",
+          "data_type": "string",
+          "required": true,
+          "description": "SPIFF identifier",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "product_sku",
+          "data_type": "string",
+          "required": false,
+          "description": "Product SKU (blank for all)",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "start_date",
+          "data_type": "date",
+          "required": true,
+          "description": "SPIFF start date",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "end_date",
+          "data_type": "date",
+          "required": true,
+          "description": "SPIFF end date",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "bonus_per_unit",
+          "data_type": "decimal",
+          "required": true,
+          "description": "Bonus per unit sold",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "max_bonus",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Maximum bonus cap",
+          "enum_values": [],
+          "default": null
+        }
+      ],
+      "is_input": true,
+      "has_multiple_rows": true
+    }
+  ],
+  "formulas": [
+    {
+      "name": "net_sale",
+      "expression": "total_amount * (1 - discount_pct / 100)",
+      "level": "row",
+      "group_by": null,
+      "description": "Calculate net sale after discount",
+      "output_column": "net_sale_amount"
+    },
+    {
+      "name": "total_sales_by_rep",
+      "expression": "SUM(net_sale_amount)",
+      "level": "group",
+      "group_by": [
+        "rep_id"
+      ],
+      "description": "Total sales per rep",
+      "output_column": "total_sales"
+    },
+    {
+      "name": "quota_attainment",
+      "expression": "(total_sales / quota) * 100",
+      "level": "row",
+      "group_by": null,
+      "description": "Quota attainment percentage",
+      "output_column": "attainment_pct"
+    },
+    {
+      "name": "base_commission",
+      "expression": "total_sales * (commission_rate / 100)",
+      "level": "row",
+      "group_by": null,
+      "description": "Base commission amount",
+      "output_column": "base_commission"
+    },
+    {
+      "name": "accelerator_commission",
+      "expression": "base_commission * commission_multiplier",
+      "level": "row",
+      "group_by": null,
+      "description": "Commission with accelerator applied",
+      "output_column": "accelerated_commission"
+    },
+    {
+      "name": "total_compensation",
+      "expression": "base_salary + accelerated_commission + bonus_amount",
+      "level": "row",
+      "group_by": null,
+      "description": "Total compensation including base, commission, and bonus",
+      "output_column": "total_compensation"
+    },
+    {
+      "name": "grand_total_compensation",
+      "expression": "SUM(total_compensation)",
+      "level": "table",
+      "group_by": null,
+      "description": "Company-wide total compensation",
+      "output_column": "company_total_compensation"
+    }
+  ],
+  "output_sheets": [
+    {
+      "name": "O_RepSummary",
+      "title": "Rep Compensation Summary",
+      "description": "Summary of compensation by sales representative",
+      "columns": [
+        {
+          "name": "rep_id",
+          "data_type": "string",
+          "required": false,
+          "description": "Rep ID",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "rep_name",
+          "data_type": "string",
+          "required": false,
+          "description": "Rep name",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "region",
+          "data_type": "string",
+          "required": false,
+          "description": "Region",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "total_sales",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Total sales amount",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "quota",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Sales quota",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "attainment_pct",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Quota attainment %",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "base_salary",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Base salary",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "base_commission",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Base commission",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "accelerated_commission",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Accelerated commission",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "bonus_amount",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Bonus amount",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "total_compensation",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Total compensation",
+          "enum_values": [],
+          "default": null
+        }
+      ],
+      "is_input": false,
+      "has_multiple_rows": true
+    },
+    {
+      "name": "O_RegionSummary",
+      "title": "Region Summary",
+      "description": "Aggregated compensation by region",
+      "columns": [
+        {
+          "name": "region",
+          "data_type": "string",
+          "required": false,
+          "description": "Region",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "total_sales",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Total regional sales",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "total_quota",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Total regional quota",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "attainment_pct",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Regional attainment",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "total_commission",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Total commissions",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "total_compensation",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Total compensation",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "rep_count",
+          "data_type": "integer",
+          "required": false,
+          "description": "Number of reps",
+          "enum_values": [],
+          "default": null
+        }
+      ],
+      "is_input": false,
+      "has_multiple_rows": true
+    },
+    {
+      "name": "O_TransactionDetail",
+      "title": "Transaction Detail",
+      "description": "Detailed transaction-level commission breakdown",
+      "columns": [
+        {
+          "name": "transaction_id",
+          "data_type": "string",
+          "required": false,
+          "description": "Transaction ID",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "rep_id",
+          "data_type": "string",
+          "required": false,
+          "description": "Rep ID",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "transaction_date",
+          "data_type": "date",
+          "required": false,
+          "description": "Transaction date",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "total_amount",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Sale amount",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "net_sale_amount",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Net sale after discount",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "commission_earned",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Commission on this transaction",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "spiff_earned",
+          "data_type": "decimal",
+          "required": false,
+          "description": "SPIFF bonus earned",
+          "enum_values": [],
+          "default": null
+        }
+      ],
+      "is_input": false,
+      "has_multiple_rows": true
+    },
+    {
+      "name": "O_CompanySummary",
+      "title": "Company Summary",
+      "description": "Company-wide summary totals",
+      "columns": [
+        {
+          "name": "metric",
+          "data_type": "string",
+          "required": false,
+          "description": "Metric name",
+          "enum_values": [],
+          "default": null
+        },
+        {
+          "name": "value",
+          "data_type": "decimal",
+          "required": false,
+          "description": "Metric value",
+          "enum_values": [],
+          "default": null
+        }
+      ],
+      "is_input": false,
+      "has_multiple_rows": false
+    }
+  ],
+  "created_at": "2026-01-31T21:58:22.225873",
+  "updated_at": "2026-01-31T21:58:22.225877",
+  "created_by": "system",
+  "tags": [
+    "sales",
+    "compensation",
+    "commission",
+    "payroll"
+  ],
+  "metadata": {},
+  "processor_type": "sales_compensation",
+  "max_rows": 10000000
+}

@@ -1,0 +1,47 @@
+{
+  "config_id": "cc1d4b50-6926-43e1-b20b-bb6fa5c0df95",
+  "name": "Form 6765 R&D Tax Credit Mapping",
+  "description": "Maps Model002 output sheets to fillable Form 6765 PDF fields",
+  "version": "2.0",
+  "model_id": "Model002",
+  "is_default": false,
+  "is_active": true,
+  "tags": ["rd-tax", "form-6765", "model002"],
+  "mappings": [
+    { "field_id": "taxpayer_name", "source_type": "input", "sheet_name": "I_Taxpayer", "column_name": "legal_name", "row_index": 0, "format_string": null, "condition": null },
+    { "field_id": "identifying_number", "source_type": "input", "sheet_name": "I_Taxpayer", "column_name": "ein", "row_index": 0, "format_string": null, "condition": null },
+
+    { "field_id": "line_1", "source_type": "output", "sheet_name": "O_Form6765", "column_name": "amount", "format_string": "currency", "default_value": "0", "condition": "line_number == '1'" },
+    { "field_id": "line_2", "source_type": "output", "sheet_name": "O_Form6765", "column_name": "amount", "format_string": "currency", "default_value": "0", "condition": "line_number == '2'" },
+    { "field_id": "line_3", "source_type": "output", "sheet_name": "O_Form6765", "column_name": "amount", "format_string": "currency", "default_value": "0", "condition": "line_number == '3'" },
+    { "field_id": "line_4", "source_type": "output", "sheet_name": "O_Form6765", "column_name": "amount", "format_string": "currency", "default_value": "0", "condition": "line_number == '4'" },
+    { "field_id": "line_5", "source_type": "output", "sheet_name": "O_Form6765", "column_name": "amount", "format_string": "currency", "condition": "line_number == '5'" },
+
+    { "field_id": "line_6", "source_type": "output", "sheet_name": "O_RegularMethod", "column_name": "amount", "format_string": "percent", "condition": "step == 'fixed_base_percentage'" },
+    { "field_id": "line_7", "source_type": "output", "sheet_name": "O_RegularMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'gross_receipts_avg_4yr'" },
+    { "field_id": "line_8", "source_type": "output", "sheet_name": "O_RegularMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'base_amount'" },
+    { "field_id": "line_9", "source_type": "output", "sheet_name": "O_RegularMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'excess_qre'" },
+    { "field_id": "line_10", "source_type": "output", "sheet_name": "O_RegularMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'fifty_pct'" },
+    { "field_id": "line_11", "source_type": "output", "sheet_name": "O_RegularMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'credit_base'" },
+    { "field_id": "line_12", "source_type": "output", "sheet_name": "O_RegularMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'total_base'" },
+    { "field_id": "line_13", "source_type": "output", "sheet_name": "O_RegularMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'regular_credit'" },
+
+    { "field_id": "line_20", "source_type": "output", "sheet_name": "O_QRESummary", "column_name": "amount", "format_string": "currency", "condition": "category == 'Total'" },
+    { "field_id": "line_21", "source_type": "output", "sheet_name": "O_ASCMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'prior_3_year_qre'" },
+    { "field_id": "line_22", "source_type": "output", "sheet_name": "O_ASCMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'avg_prior_qre'" },
+    { "field_id": "line_23", "source_type": "output", "sheet_name": "O_ASCMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'excess_qre'" },
+    { "field_id": "line_24", "source_type": "output", "sheet_name": "O_ASCMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'base_credit'" },
+    { "field_id": "line_25", "source_type": "output", "sheet_name": "O_ASCMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'total_credit'" },
+    { "field_id": "line_26", "source_type": "output", "sheet_name": "O_ASCMethod", "column_name": "amount", "format_string": "currency", "condition": "step == 'asc_credit'" },
+
+    { "field_id": "line_27", "source_type": "output", "sheet_name": "O_MethodComparison", "column_name": "value", "format_string": "currency", "condition": "metric == 'final_credit'" },
+    { "field_id": "line_30", "source_type": "output", "sheet_name": "O_CreditLimitation", "column_name": "amount", "format_string": "currency", "condition": "step == 'total_current_credit'" },
+    { "field_id": "line_31", "source_type": "output", "sheet_name": "O_Form6765", "column_name": "amount", "format_string": "currency", "condition": "line_number == '31'" },
+
+    { "field_id": "line_42", "source_type": "output", "sheet_name": "O_QRESummary", "column_name": "amount", "format_string": "currency", "condition": "category == 'Wages'" },
+    { "field_id": "line_43", "source_type": "output", "sheet_name": "O_QRESummary", "column_name": "amount", "format_string": "currency", "condition": "category == 'Supplies'" },
+    { "field_id": "line_44", "source_type": "output", "sheet_name": "O_QRESummary", "column_name": "amount", "format_string": "currency", "condition": "category == 'Computer'" },
+    { "field_id": "line_45", "source_type": "output", "sheet_name": "O_QRESummary", "column_name": "amount", "format_string": "currency", "condition": "category == 'Contract Research'" },
+    { "field_id": "line_48", "source_type": "output", "sheet_name": "O_QRESummary", "column_name": "amount", "format_string": "currency", "condition": "category == 'Total'" }
+  ]
+}

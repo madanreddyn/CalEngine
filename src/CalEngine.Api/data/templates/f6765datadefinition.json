@@ -1,0 +1,132 @@
+{
+  "form": "IRS Form 6765 (Rev. 12-2024)",
+  "version": "2024-12",
+  "fields": [
+
+    // ======================
+    // HEADER
+    // ======================
+
+    {
+      "pdfFieldName": "Header_TaxpayerName",
+      "section": "Header",
+      "lineReference": "Top",
+      "fieldType": "text",
+      "format": "text",
+      "mapsTo": "taxpayerName",
+      "required": true,
+      "calculated": false
+    },
+    {
+      "pdfFieldName": "Header_IdentifyingNumber",
+      "section": "Header",
+      "lineReference": "Top",
+      "fieldType": "text",
+      "format": "EIN_or_SSN",
+      "mapsTo": "identifyingNumber",
+      "required": true,
+      "calculated": false
+    },
+    {
+      "pdfFieldName": "Header_280C_Yes",
+      "section": "Header",
+      "lineReference": "Line A",
+      "fieldType": "checkbox",
+      "format": "boolean",
+      "mapsTo": "electReducedCredit280C",
+      "required": false,
+      "calculated": false
+    },
+    {
+      "pdfFieldName": "Header_ControlledGroup_Yes",
+      "section": "Header",
+      "lineReference": "Line B",
+      "fieldType": "checkbox",
+      "format": "boolean",
+      "mapsTo": "controlledGroupMember",
+      "required": false,
+      "calculated": false
+    },
+
+    // ======================
+    // SECTION A — REGULAR CREDIT
+    // ======================
+
+    { "pdfFieldName": "A_Line1",  "section": "Section A", "lineReference": "1",  "fieldType": "numeric", "format": "currency", "mapsTo": "line1_energyConsortia", "required": false, "calculated": false },
+    { "pdfFieldName": "A_Line2",  "section": "Section A", "lineReference": "2",  "fieldType": "numeric", "format": "currency", "mapsTo": "line2_basicResearchPayments", "required": false, "calculated": false },
+    { "pdfFieldName": "A_Line3",  "section": "Section A", "lineReference": "3",  "fieldType": "numeric", "format": "currency", "mapsTo": "line3_basePeriodAmount", "required": false, "calculated": false },
+    { "pdfFieldName": "A_Line4",  "section": "Section A", "lineReference": "4",  "fieldType": "numeric", "format": "currency", "mapsTo": "line4_excessBasicResearch", "required": false, "calculated": true },
+    { "pdfFieldName": "A_Line5",  "section": "Section A", "lineReference": "5",  "fieldType": "numeric", "format": "currency", "mapsTo": "line5_totalQRE", "required": true,  "calculated": false },
+    { "pdfFieldName": "A_Line6",  "section": "Section A", "lineReference": "6",  "fieldType": "numeric", "format": "percent",   "mapsTo": "line6_fixedBasePercentage", "required": true, "calculated": false },
+    { "pdfFieldName": "A_Line7",  "section": "Section A", "lineReference": "7",  "fieldType": "numeric", "format": "currency", "mapsTo": "line7_avgGrossReceipts", "required": true, "calculated": false },
+    { "pdfFieldName": "A_Line8",  "section": "Section A", "lineReference": "8",  "fieldType": "numeric", "format": "currency", "mapsTo": "line8_baseAmount", "required": false, "calculated": true },
+    { "pdfFieldName": "A_Line9",  "section": "Section A", "lineReference": "9",  "fieldType": "numeric", "format": "currency", "mapsTo": "line9_excessQRE", "required": false, "calculated": true },
+    { "pdfFieldName": "A_Line10", "section": "Section A", "lineReference": "10", "fieldType": "numeric", "format": "currency", "mapsTo": "line10_50percentQRE", "required": false, "calculated": true },
+    { "pdfFieldName": "A_Line11", "section": "Section A", "lineReference": "11", "fieldType": "numeric", "format": "currency", "mapsTo": "line11_smallerOf9or10", "required": false, "calculated": true },
+    { "pdfFieldName": "A_Line12", "section": "Section A", "lineReference": "12", "fieldType": "numeric", "format": "currency", "mapsTo": "line12_totalRegularCreditBase", "required": false, "calculated": true },
+    { "pdfFieldName": "A_Line13", "section": "Section A", "lineReference": "13", "fieldType": "numeric", "format": "currency", "mapsTo": "line13_regularCredit", "required": false, "calculated": true },
+
+    // ======================
+    // SECTION B — ASC
+    // ======================
+
+    { "pdfFieldName": "B_Line14", "section": "Section B", "lineReference": "14", "fieldType": "numeric", "format": "currency", "mapsTo": "line14_energyConsortia_ASC", "required": false, "calculated": false },
+    { "pdfFieldName": "B_Line15", "section": "Section B", "lineReference": "15", "fieldType": "numeric", "format": "currency", "mapsTo": "line15_basicResearch_ASC", "required": false, "calculated": false },
+    { "pdfFieldName": "B_Line16", "section": "Section B", "lineReference": "16", "fieldType": "numeric", "format": "currency", "mapsTo": "line16_basePeriod_ASC", "required": false, "calculated": false },
+    { "pdfFieldName": "B_Line17", "section": "Section B", "lineReference": "17", "fieldType": "numeric", "format": "currency", "mapsTo": "line17_excessBasicResearch_ASC", "required": false, "calculated": true },
+    { "pdfFieldName": "B_Line18", "section": "Section B", "lineReference": "18", "fieldType": "numeric", "format": "currency", "mapsTo": "line18_totalBase_ASC", "required": false, "calculated": true },
+    { "pdfFieldName": "B_Line19", "section": "Section B", "lineReference": "19", "fieldType": "numeric", "format": "currency", "mapsTo": "line19_credit20percent", "required": false, "calculated": true },
+    { "pdfFieldName": "B_Line20", "section": "Section B", "lineReference": "20", "fieldType": "numeric", "format": "currency", "mapsTo": "line20_totalQRE_ASC", "required": true, "calculated": false },
+    { "pdfFieldName": "B_Line21", "section": "Section B", "lineReference": "21", "fieldType": "numeric", "format": "currency", "mapsTo": "line21_prior3YearQRE", "required": false, "calculated": false },
+    { "pdfFieldName": "B_Line24", "section": "Section B", "lineReference": "24", "fieldType": "numeric", "format": "currency", "mapsTo": "line24_ASCcredit", "required": false, "calculated": true },
+    { "pdfFieldName": "B_Line25", "section": "Section B", "lineReference": "25", "fieldType": "numeric", "format": "currency", "mapsTo": "line25_totalASCcredit", "required": false, "calculated": true },
+    { "pdfFieldName": "B_Line26", "section": "Section B", "lineReference": "26", "fieldType": "numeric", "format": "currency", "mapsTo": "line26_finalASCcredit", "required": false, "calculated": true },
+
+    // ======================
+    // SECTION D — Payroll
+    // ======================
+
+    {
+      "pdfFieldName": "D_Line33a_QSB_Election",
+      "section": "Section D",
+      "lineReference": "33a",
+      "fieldType": "checkbox",
+      "format": "boolean",
+      "mapsTo": "line33a_payrollElection",
+      "required": false,
+      "calculated": false
+    },
+    {
+      "pdfFieldName": "D_Line34",
+      "section": "Section D",
+      "lineReference": "34",
+      "fieldType": "numeric",
+      "format": "currency",
+      "mapsTo": "line34_payrollCreditElected",
+      "required": false,
+      "calculated": false
+    },
+    {
+      "pdfFieldName": "D_Line36",
+      "section": "Section D",
+      "lineReference": "36",
+      "fieldType": "numeric",
+      "format": "currency",
+      "mapsTo": "line36_payrollCreditAmount",
+      "required": false,
+      "calculated": true
+    },
+
+    // ======================
+    // SECTION F — QRE SUMMARY
+    // ======================
+
+    { "pdfFieldName": "F_Line42", "section": "Section F", "lineReference": "42", "fieldType": "numeric", "format": "currency", "mapsTo": "line42_totalWages", "required": true, "calculated": false },
+    { "pdfFieldName": "F_Line43", "section": "Section F", "lineReference": "43", "fieldType": "numeric", "format": "currency", "mapsTo": "line43_totalSupplies", "required": true, "calculated": false },
+    { "pdfFieldName": "F_Line44", "section": "Section F", "lineReference": "44", "fieldType": "numeric", "format": "currency", "mapsTo": "line44_computerRental", "required": false, "calculated": false },
+    { "pdfFieldName": "F_Line45", "section": "Section F", "lineReference": "45", "fieldType": "numeric", "format": "currency", "mapsTo": "line45_contractResearch", "required": false, "calculated": false },
+    { "pdfFieldName": "F_Line46", "section": "Section F", "lineReference": "46", "fieldType": "numeric", "format": "currency", "mapsTo": "line46_basicResearchPayments", "required": false, "calculated": false },
+    { "pdfFieldName": "F_Line48", "section": "Section F", "lineReference": "48", "fieldType": "numeric", "format": "currency", "mapsTo": "line48_totalQRE", "required": false, "calculated": true }
+
+  ]
+}

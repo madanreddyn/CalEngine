@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>CalEngine.Infrastructure</RootNamespace>
+    <AssemblyName>CalEngine.Infrastructure</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Formula Engine (MIT License) -->
+    <PackageReference Include="NoStringEvaluating" Version="2.1.0" />
+
+    <!-- DI for NoString evaluator creation -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+
+    <!-- Excel Processing (MIT License) -->
+    <PackageReference Include="ClosedXML" Version="0.102.3" />
+
+    <!-- PDF Generation -->
+    <PackageReference Include="Syncfusion.Pdf.Net.Core" Version="27.1.48" />
+
+    <!-- Analytics Database -->
+    <PackageReference Include="DuckDB.NET.Data.Full" Version="1.2.0" />
+
+    <!-- Dependency Graph (MIT License) -->
+    <PackageReference Include="QuikGraph" Version="2.5.0" />
+
+    <!-- Structured Logging -->
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageReference Include="Serilog.Sinks.ApplicationInsights" Version="4.0.0" />
+    <PackageReference Include="Serilog.Formatting.Compact" Version="3.0.0" />
+    <PackageReference Include="Serilog.Enrichers.Environment" Version="3.0.1" />
+    <PackageReference Include="Serilog.Enrichers.Thread" Version="4.0.0" />
+
+    <!-- Caching -->
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.0.11" />
+    <PackageReference Include="StackExchange.Redis" Version="2.8.16" />
+
+    <!-- Serialization -->
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CalEngine.Domain\CalEngine.Domain.csproj" />
+    <ProjectReference Include="..\CalEngine.Application\CalEngine.Application.csproj" />
+  </ItemGroup>
+
+</Project>

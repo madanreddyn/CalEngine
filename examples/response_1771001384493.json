@@ -1,0 +1,224 @@
+{
+  "sheets": [
+    {
+      "sheet": "O_QRESummary",
+      "row_count": 5,
+      "rows": [
+        {
+          "category": "Wages",
+          "amount": 630500,
+          "qre_category": "Wages",
+          "total_amount": 630500
+        },
+        {
+          "category": "Supplies",
+          "amount": 128000,
+          "qre_category": "Supplies",
+          "total_amount": 128000
+        },
+        {
+          "category": "Contract Research",
+          "amount": 126750,
+          "qre_category": "Contract Research",
+          "total_amount": 126750
+        },
+        {
+          "category": "Computer",
+          "amount": 40800,
+          "qre_category": "Computer",
+          "total_amount": 40800
+        },
+        {
+          "category": "Total",
+          "amount": 926050,
+          "qre_category": "Total",
+          "total_amount": 926050
+        }
+      ]
+    },
+    {
+      "sheet": "O_RegularMethod",
+      "row_count": 8,
+      "rows": [
+        {
+          "step": "fixed_base_percentage",
+          "amount": 3,
+          "description": "Fixed base percentage"
+        },
+        {
+          "step": "gross_receipts_avg_4yr",
+          "amount": 1605000,
+          "description": "Average annual gross receipts (4yr)"
+        },
+        {
+          "step": "base_amount",
+          "amount": 48150,
+          "description": "Base amount"
+        },
+        {
+          "step": "excess_qre",
+          "amount": 877900,
+          "description": "Excess QRE"
+        },
+        {
+          "step": "fifty_pct",
+          "amount": 463025,
+          "description": "50% of current year QREs"
+        },
+        {
+          "step": "credit_base",
+          "amount": 463025,
+          "description": "Smaller of excess QRE or 50% of QREs"
+        },
+        {
+          "step": "total_base",
+          "amount": 1134325,
+          "description": "Sum of wages, computer, and credit base"
+        },
+        {
+          "step": "regular_credit",
+          "amount": 175580,
+          "description": "Regular method credit"
+        }
+      ]
+    },
+    {
+      "sheet": "O_ASCMethod",
+      "row_count": 6,
+      "rows": [
+        {
+          "step": "prior_3_year_qre",
+          "amount": 685000,
+          "description": "Prior 3 years total QREs"
+        },
+        {
+          "step": "avg_prior_qre",
+          "amount": 228333.33333333334,
+          "description": "Average prior QRE (3yr)"
+        },
+        {
+          "step": "excess_qre",
+          "amount": 811883.3333333334,
+          "description": "Excess over 50% average"
+        },
+        {
+          "step": "base_credit",
+          "amount": 113663.66666666667,
+          "description": "ASC base credit"
+        },
+        {
+          "step": "total_credit",
+          "amount": 113663.66666666667,
+          "description": "Total ASC credit"
+        },
+        {
+          "step": "asc_credit",
+          "amount": 113663.66666666667,
+          "description": "Final ASC credit"
+        }
+      ]
+    },
+    {
+      "sheet": "O_MethodComparison",
+      "row_count": 4,
+      "rows": [
+        {
+          "metric": "recommended_method",
+          "method": "Regular",
+          "value": "Regular",
+          "recommended_method": "Regular"
+        },
+        {
+          "metric": "final_credit",
+          "credit_amount": 175580,
+          "value": 175580
+        },
+        {
+          "metric": "regular_credit",
+          "value": 175580
+        },
+        {
+          "metric": "asc_credit",
+          "value": 113663.66666666667
+        }
+      ]
+    },
+    {
+      "sheet": "O_CreditLimitation",
+      "row_count": 4,
+      "rows": [
+        {
+          "step": "net_credit",
+          "amount": 25000,
+          "description": "Credit after Form 8932"
+        },
+        {
+          "step": "total_current_credit",
+          "amount": 175580,
+          "description": "Total current year credit"
+        },
+        {
+          "step": "regular_tax",
+          "amount": 125000,
+          "description": "Regular tax liability"
+        },
+        {
+          "step": "carryforward",
+          "amount": 150580,
+          "description": "Credit carryforward"
+        }
+      ]
+    },
+    {
+      "sheet": "O_Form6765",
+      "row_count": 9,
+      "rows": [
+        {
+          "line_number": "1",
+          "description": "Wages",
+          "amount": 630500
+        },
+        {
+          "line_number": "2",
+          "description": "Supplies",
+          "amount": 128000
+        },
+        {
+          "line_number": "3",
+          "description": "Contract research",
+          "amount": 126750
+        },
+        {
+          "line_number": "4",
+          "description": "Computer time",
+          "amount": 40800
+        },
+        {
+          "line_number": "5",
+          "description": "Total QRE",
+          "amount": 926050
+        },
+        {
+          "line_number": "8",
+          "description": "Regular credit",
+          "amount": 175580
+        },
+        {
+          "line_number": "31",
+          "description": "ASC credit",
+          "amount": 113663.66666666667
+        },
+        {
+          "line_number": "final",
+          "description": "Final credit",
+          "amount": 175580
+        },
+        {
+          "line_number": "method",
+          "description": "Method used",
+          "amount": "Regular"
+        }
+      ]
+    }
+  ]
+}

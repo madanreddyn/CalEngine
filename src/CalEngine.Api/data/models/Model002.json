@@ -1,0 +1,1229 @@
+{
+  "modelId": "Model002",
+  "name": "Model002",
+  "version": "1.0.0",
+  "description": "Model generated from Model002_Sample2_BioStartLabs.xlsx",
+  "inputSheets": [
+    {
+      "name": "I_Taxpayer",
+      "title": "Taxpayer Information",
+      "description": "Basic taxpayer/company information for R\u0026D credit calculation",
+      "columns": [
+        {
+          "name": "taxpayer_id",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Taxpayer ID",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "legal_name",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Legal Name",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "ein",
+          "dataType": "STRING",
+          "required": false,
+          "description": "EIN",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "entity_type",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Entity Type",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "fiscal_year_end",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Fiscal Year End",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "sic_code",
+          "dataType": "INT",
+          "required": false,
+          "description": "SIC Code",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "naics_code",
+          "dataType": "INT",
+          "required": false,
+          "description": "NAICS Code",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "is_startup",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Is Startup?",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "controlled_group",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Controlled Group?",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "ertc_recipient",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "ERTC Recipient?",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "I_TaxYear",
+      "title": "Tax Year Configuration",
+      "description": "Tax year settings and configuration for the credit calculation",
+      "columns": [
+        {
+          "name": "tax_year",
+          "dataType": "FLOAT",
+          "required": true,
+          "description": "Tax Year",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "period_start",
+          "dataType": "DATE",
+          "required": true,
+          "description": "Period Start",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "period_end",
+          "dataType": "DATE",
+          "required": false,
+          "description": "Period End",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "short_year",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Short Year?",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "short_year_months",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Short Year Months",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "calc_method",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Calc Method",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "reduced_credit",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Reduced Credit?",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "federal_tax_liability",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Federal Tax Liability",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "tentative_min_tax",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Tentative Min Tax",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "prior_carryforward",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Prior Carryforward",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "I_WageQRE",
+      "title": "Wage QRE Details",
+      "description": "Employee wage information for qualified research expenses",
+      "columns": [
+        {
+          "name": "employee_id",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Employee ID",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "employee_name",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Employee Name",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "department",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Department",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "job_title",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Job Title",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "w2_wages",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "W-2 Wages",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "qualified",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Qualified %",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "allocation_method",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Allocation Method",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "supervisor",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Supervisor?",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "w2_year",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "W-2 Year",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "project_code",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Project Code",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": true
+    },
+    {
+      "name": "I_SupplyQRE",
+      "title": "Supply QRE Details",
+      "description": "Supply and material expenses for qualified research",
+      "columns": [
+        {
+          "name": "supply_id",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Supply ID",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "description",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Description",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "vendor_name",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Vendor Name",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "invoice_date",
+          "dataType": "DATE",
+          "required": false,
+          "description": "Invoice Date",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "invoice_amount",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Invoice Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "qualified_amount",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Qualified Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "gl_account",
+          "dataType": "INT",
+          "required": false,
+          "description": "GL Account",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "project_code",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Project Code",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "tangible_property",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Tangible Property?",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": true
+    },
+    {
+      "name": "I_ContractQRE",
+      "title": "Contract Research QRE",
+      "description": "Third-party contract research expenses (65%/75% rule applies)",
+      "columns": [
+        {
+          "name": "contract_id",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Contract ID",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "contractor_name",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Contractor Name",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "contractor_ein",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Contractor EIN",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "contract_amount",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Contract Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "qualified_amount",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Qualified Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "qr_consortium",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "QR Consortium?",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "start_date",
+          "dataType": "DATE",
+          "required": false,
+          "description": "Start Date",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "end_date",
+          "dataType": "DATE",
+          "required": false,
+          "description": "End Date",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "rights_retained",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Rights Retained?",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "foreign_research",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Foreign Research?",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": true
+    },
+    {
+      "name": "I_ComputerQRE",
+      "title": "Computer Lease QRE",
+      "description": "Computer rental and cloud computing expenses for research",
+      "columns": [
+        {
+          "name": "computer_id",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Computer ID",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "description",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Description",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "vendor_name",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Vendor Name",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "lease_amount",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Lease Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "qualified",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Qualified %",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "project_code",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Project Code",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": true
+    },
+    {
+      "name": "I_BasePeriod",
+      "title": "Base Period Data (1984-1988)",
+      "description": "Historical QRE and gross receipts for fixed-base percentage calculation",
+      "columns": [
+        {
+          "name": "year",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Year",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "gross_receipts",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Gross Receipts",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "qre_amount",
+          "dataType": "STRING",
+          "required": false,
+          "description": "QRE Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "short_year",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Short Year?",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "months",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Months",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "I_PriorYearQRE",
+      "title": "Prior Year QRE (ASC Method)",
+      "description": "QRE amounts for prior 3 years (required for ASC method)",
+      "columns": [
+        {
+          "name": "year",
+          "dataType": "FLOAT",
+          "required": true,
+          "description": "Year",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "qre_amount",
+          "dataType": "FLOAT",
+          "required": true,
+          "description": "QRE Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "notes",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Notes",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": true
+    },
+    {
+      "name": "I_GrossReceipts",
+      "title": "Gross Receipts History",
+      "description": "Annual gross receipts for base amount calculation (current \u002B 3 prior years)",
+      "columns": [
+        {
+          "name": "year",
+          "dataType": "FLOAT",
+          "required": true,
+          "description": "Year",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "gross_receipts",
+          "dataType": "FLOAT",
+          "required": true,
+          "description": "Gross Receipts",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "short_year",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Short Year?",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "months",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Months",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "acquisition_adj",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Acquisition Adj",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "disposition_adj",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Disposition Adj",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": true
+    },
+    {
+      "name": "I_StateConfig",
+      "title": "State Credit Configuration",
+      "description": "State-specific R\u0026D credit configurations",
+      "columns": [
+        {
+          "name": "state_code",
+          "dataType": "STRING",
+          "required": true,
+          "description": "State Code",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "state_name",
+          "dataType": "STRING",
+          "required": true,
+          "description": "State Name",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "credit_type",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Credit Type",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "credit_rate",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Credit Rate %",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "apportionment",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Apportionment %",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "calc_method",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Calc Method",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "carryforward_yrs",
+          "dataType": "FLOAT",
+          "required": false,
+          "description": "Carryforward Yrs",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "I_Projects",
+      "title": "Research Projects (Optional)",
+      "description": "Research project details for business component documentation",
+      "columns": [
+        {
+          "name": "project_code",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Project Code",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "project_name",
+          "dataType": "STRING",
+          "required": true,
+          "description": "Project Name",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "business_component",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Business Component",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "start_date",
+          "dataType": "DATE",
+          "required": false,
+          "description": "Start Date",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "end_date",
+          "dataType": "DATE",
+          "required": false,
+          "description": "End Date",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "technical_uncertainty",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Technical Uncertainty",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "experimentation",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Experimentation",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "fourpart_test_met",
+          "dataType": "BOOLEAN",
+          "required": false,
+          "description": "Four-Part Test Met?",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": true,
+      "hasMultipleRows": true
+    }
+  ],
+  "formulas": [
+    {
+      "name": "formula_name",
+      "expression": "IRC Reference",
+      "level": "table",
+      "groupBy": null,
+      "description": "Formula",
+      "outputColumn": "formula_name"
+    }
+  ],
+  "outputSheets": [
+    {
+      "name": "O_QRESummary",
+      "title": "QRE Summary by Category",
+      "description": "Total qualified research expenses by category with formulas",
+      "columns": [
+        {
+          "name": "qre_category",
+          "dataType": "STRING",
+          "required": false,
+          "description": "QRE Category",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "total_amount",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Total Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "formula_applied",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Formula Applied",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "notes",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Notes",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": false,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "O_RegularMethod",
+      "title": "Regular Method Calculation (\u00A741(a))",
+      "description": "Step-by-step Regular Method credit calculation",
+      "columns": [
+        {
+          "name": "line",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Line",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "description",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Description",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "amount",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "formula",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Formula",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": false,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "O_ASCMethod",
+      "title": "ASC Method Calculation (\u00A741(c)(4))",
+      "description": "Step-by-step Alternative Simplified Credit calculation",
+      "columns": [
+        {
+          "name": "line",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Line",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "description",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Description",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "amount",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "formula",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Formula",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": false,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "O_MethodComparison",
+      "title": "Method Comparison \u0026 Recommendation",
+      "description": "Comparison of Regular vs ASC methods with recommendation",
+      "columns": [
+        {
+          "name": "metric",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Metric",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "regular_method",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Regular Method",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "asc_method",
+          "dataType": "STRING",
+          "required": false,
+          "description": "ASC Method",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "recommendation",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Recommendation",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": false,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "O_CreditLimitation",
+      "title": "Credit Limitation \u0026 Carryforward",
+      "description": "Credit limitation calculation and carryforward analysis",
+      "columns": [
+        {
+          "name": "item",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Item",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "amount",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "formula",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Formula",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": false,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "O_StateCredits",
+      "title": "State R\u0026D Credit Calculations",
+      "description": "State-by-state R\u0026D credit calculations",
+      "columns": [
+        {
+          "name": "state",
+          "dataType": "STRING",
+          "required": false,
+          "description": "State",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "credit_type",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Credit Type",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "total_qre",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Total QRE",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "apportioned_qre",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Apportioned QRE",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "base_amount",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Base Amount",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "excess_qre",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Excess QRE",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "rate",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Rate %",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "state_credit",
+          "dataType": "STRING",
+          "required": false,
+          "description": "State Credit",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": false,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "O_Form6765",
+      "title": "Form 6765 Output",
+      "description": "Complete Form 6765 line-by-line output",
+      "columns": [
+        {
+          "name": "part",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Part",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "line",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Line #",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "description",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Description",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "amount",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Amount",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": false,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "O_FormulaReference",
+      "title": "Formula Reference Guide",
+      "description": "Complete formula explanations and IRC references",
+      "columns": [
+        {
+          "name": "formula_name",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Formula Name",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "formula",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Formula",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "description",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Description",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "irc_reference",
+          "dataType": "STRING",
+          "required": false,
+          "description": "IRC Reference",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "example",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Example",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": false,
+      "hasMultipleRows": false
+    },
+    {
+      "name": "O_FormulaReference1",
+      "title": "R\u0026D Tax Credit Formula Reference Guide",
+      "description": "Complete formula explanations with IRC references and examples",
+      "columns": [
+        {
+          "name": "formula_name",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Formula Name",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "description",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Description",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "inputs",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Inputs",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "formula",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Formula",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "outputs",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Outputs",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "special_rules",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Special Rules",
+          "enumValues": [],
+          "default": null
+        },
+        {
+          "name": "example_calculation",
+          "dataType": "STRING",
+          "required": false,
+          "description": "Example Calculation",
+          "enumValues": [],
+          "default": null
+        }
+      ],
+      "isInput": false,
+      "hasMultipleRows": true
+    }
+  ],
+  "createdAt": "2026-02-10T16:44:41.2481192Z",
+  "updatedAt": "2026-02-10T17:25:46.8133066Z",
+  "createdBy": "system",
+  "tags": [],
+  "metadata": {
+    "irc_section": "41",
+    "form": "6765",
+    "supports_asc": true,
+    "supports_regular": true,
+    "supports_state_credits": true
+  },
+  "processorType": "rd_tax",
+  "maxRows": null
+}
